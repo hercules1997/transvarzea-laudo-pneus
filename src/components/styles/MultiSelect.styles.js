@@ -58,7 +58,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
   },
   selectedItem: {
-    backgroundColor: colors.primary,
+    backgroundColor: colors.select,
   },
   selectedItemLabel: {
     color: colors.text.white,

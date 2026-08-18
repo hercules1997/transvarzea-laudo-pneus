@@ -1,13 +1,22 @@
+
 function gerarNumeroProtocolo() {
   const agora = new Date();
 
   const ano = agora.getFullYear();
+
   const mes = String(agora.getMonth() + 1).padStart(2, "0");
+
   const dia = String(agora.getDate()).padStart(2, "0");
 
-  const numeroAleatorio = Math.floor(1000 + Math.random() * 9000);
+  const hora = String(agora.getHours()).padStart(2, "0");
 
-  return `${ano}${mes}${dia}${numeroAleatorio}`;
+  const minuto = String(agora.getMinutes()).padStart(2, "0");
+
+  const segundo = String(agora.getSeconds()).padStart(2, "0");
+
+  const aleatorio = Math.floor(10 + Math.random() * 90);
+
+  return `${ano}${mes}${dia}${hora}${minuto}${segundo}${aleatorio}`;
 }
 
 export default gerarNumeroProtocolo;

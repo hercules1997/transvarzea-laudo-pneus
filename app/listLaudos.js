@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 import {
   Alert,
   Animated,
@@ -22,9 +22,10 @@ import { router } from "expo-router";
 import Background from "../src/components/backgroud.js";
 import Header from "../src/components/Header.js";
 import TireLoading from "../src/components/TireLoading.js";
-import { formatarData } from "../src/utils/formatDate.js";
+import { formatarData, gerarNomeZipCompleto } from "../src/utils/formatDate.js";
 import { buscarLaudos, salvarLaudos } from "../src/utils/laudosStorage";
 import { styles } from "./styles/listLaudos.styles.js";
+import SearchBar from "../src/components/SearchBar/index.js";
 
 const isExpoGo = Constants.appOwnership === "expo";
 
@@ -34,7 +35,18 @@ export default function ListLaudos() {
   const [modoSelecao, setModoSelecao] = useState(false);
   const [loading, setLoading] = useState(false);
   // const [abrindoPdf, setAbrindoPdf] = useState(false);
-
+  const [modalVisible, setModalVisible] = useState(false);
+  const [pesquisa, setPesquisa] = useState("");
+  const [filtros, setFiltros] = useState({
+    numero: "",
+    consultor: "",
+    cliente: "",
+    placa: "",
+    marca: "",
+    medida: "",
+    avaria: "",
+    data: "",
+  });
   const scaleAnim = useRef(new Animated.Value(0.8)).current;
 
   const todosSelecionados =
@@ -57,6 +69,25 @@ export default function ListLaudos() {
       useNativeDriver: true,
     }).start();
   }
+
+  const laudosFiltrados = useMemo(() => {
+    const texto = pesquisa.toLowerCase().trim();
+
+    return laudos.filter((item) => {
+      const dados = item.dados ?? item;
+
+      return (
+        item.id?.toString().includes(texto) ||
+        formatarData(item.data)?.toLowerCase().includes(texto) ||
+        (dados.consultor || "").toLowerCase().includes(texto) ||
+        (dados.placa || "").toLowerCase().includes(texto) ||
+        (dados.marca || "").toLowerCase().includes(texto) ||
+        (dados.medida || "").toLowerCase().includes(texto) ||
+        (dados.serie || "").toLowerCase().includes(texto) ||
+        (dados.avaria || "").toLowerCase().includes(texto)
+      );
+    });
+  }, [laudos, pesquisa]);
 
   function toggleSelecionado(uri) {
     setSelecionados((prev) => {
@@ -162,7 +193,8 @@ export default function ListLaudos() {
       const { zip } = await import("react-native-zip-archive");
 
       const paths = arquivos.map((u) => u.replace("file://", ""));
-      const zipPath = `${FileSystem.cacheDirectory}laudos.zip`;
+
+      const zipPath = `${FileSystem.cacheDirectory}${gerarNomeZipCompleto()}`;
 
       const existe = await FileSystem.getInfoAsync(zipPath);
       if (existe.exists) {
@@ -245,17 +277,21 @@ export default function ListLaudos() {
               <Text style={styles.text}>{formatarData(item.data)}</Text>
             </View>
 
-            <Text style={styles.text}>
-              <Text style={styles.label}>Cliente:</Text>{" "}
-              {dados.cliente || dados.empresa || "—"}
-            </Text>
-
             {(dados.medida || dados.marca) && (
               <Text style={styles.text}>
-                <Text style={styles.label}>Medida e Marca:</Text>{" "}
-                {dados.medida || "—"} - {dados.marca || "—"}
+                <Text style={styles.label}>Medida e Marca:</Text>
+                {dados.medida || " —"} - {dados.marca || " —"}
               </Text>
             )}
+            <Text style={styles.text}>
+              <Text style={styles.label}>Fogo: </Text>
+              {dados.serie || " —"}
+            </Text>
+
+            <Text style={styles.text}>
+              <Text style={styles.label}>Placa:</Text>
+              {dados.placa || " Sem placa"}
+            </Text>
 
             {dados.avaria && (
               <Text style={styles.text}>
@@ -282,9 +318,15 @@ export default function ListLaudos() {
       <TireLoading size={150} visible={loading} />
       <SafeAreaView style={styles.safeArea}>
         <Header title="Lista de Laudos" />
+        <SearchBar
+          value={pesquisa}
+          onChangeText={setPesquisa}
+          onClear={() => setPesquisa("")}
+          onOpenFilter={() => setModalVisible(true)}
+        />
 
         <FlatList
-          data={laudos}
+          data={laudosFiltrados}
           keyExtractor={(item) => item.uri}
           renderItem={renderItem}
           contentContainerStyle={styles.listContent}
@@ -303,16 +345,16 @@ export default function ListLaudos() {
                     : "checkbox-multiple-marked"
                 }
                 size={30}
-                color="#000"
+                color="#fff"
               />
             </TouchableOpacity>
 
             <TouchableOpacity onPress={compartilharLaudos}>
-              <Entypo name="share" size={30} color="#000" />
+              <Entypo name="share" size={30} color="#fff" />
             </TouchableOpacity>
 
             <TouchableOpacity onPress={removerLaudos}>
-              <Ionicons name="trash" size={30} color="#fc0000" />
+              <Ionicons name="trash" size={30} color="#f19494" />
             </TouchableOpacity>
           </View>
         )}

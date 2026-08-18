@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   labelFocused: {
     top: -10,
     fontSize: 12,
-    color: colors.secondary,
+    color: colors.placeholder,
     fontWeight: "700",
     marginBottom: 10,
     borderRadius: 5,
@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   },
   input: {
     height: 48,
-    minWidth: "110",
+    minWidth: "160",
 
     borderWidth: 1,
     borderColor: colors.border,
@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.white,
   },
   inputFocused: {
-    borderColor: colors.secondary,
+    borderColor: colors.primary,
     borderWidth: 2,
   },
   inputError: {

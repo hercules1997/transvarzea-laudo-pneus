@@ -1,9 +1,12 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+
+import * as FileSystem from "expo-file-system/legacy";
 import * as ImagePicker from "expo-image-picker";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 import { useEffect, useState } from "react";
+
 import {
   ActivityIndicator,
   Alert,
@@ -13,136 +16,292 @@ import {
   View,
 } from "react-native";
 
+import { SafeAreaView } from "react-native-safe-area-context";
+
+// =========================================================
+// COMPONENTES
+// =========================================================
+
+import Background from "../src/components/backgroud";
 import CameraCapture from "../src/components/CameraCapture";
+import Header from "../src/components/Header";
+import ModernInput from "../src/components/inputModern";
+import ModernSelect from "../src/components/ModernSelect";
 import QrCodeGenerator from "../src/components/QrCodeGenerator";
+import StyledMultiSelect from "../src/components/MultiSelect";
+import TireLoading from "../src/components/TireLoading";
+
+// =========================================================
+// DADOS
+// =========================================================
 
 import { AVARIA_CAUSA } from "../src/data/avarias";
 import { marcasDePneus } from "../src/data/marcasPneus";
 import { tireSections } from "../src/data/medidas";
-import { unidades } from "../src/data/unidade";
 
-import { SafeAreaView } from "react-native-safe-area-context";
-import Background from "../src/components/backgroud";
-import Header from "../src/components/Header";
-import ModernInput from "../src/components/inputModern";
-import ModernSelect from "../src/components/ModernSelect";
-import StyledMultiSelect from "../src/components/MultiSelect";
-import TireLoading from "../src/components/TireLoading";
+// =========================================================
+// SERVIÇOS
+// =========================================================
+
 import { gerarPdf } from "../src/services/gerarPdf";
+
+// =========================================================
+// TEMA
+// =========================================================
+
 import { colors } from "../src/theme";
+
+// =========================================================
+// UTILIDADES
+// =========================================================
+
 import gerarNumeroProtocolo from "../src/utils/gerarNumeroProtocolo";
 import { salvarLaudo } from "../src/utils/laudosStorage";
 import { validarSemanaAno } from "../src/utils/validacaoDot";
 import validarPlaca from "../src/utils/validacaoPlaca";
+
+// =========================================================
+// VALIDAÇÃO
+// =========================================================
+
 import validarCampo from "../src/validator/validatorCamp";
+
+// =========================================================
+// ESTILOS
+// =========================================================
+
 import { styles } from "./styles/formLaudo.styles";
 
 export default function FormLaudo() {
   const router = useRouter();
+
   const { duplicar, dados } = useLocalSearchParams();
 
-  /* =======================
-     FORM PRINCIPAL
-  ======================= */
+  // =======================================================
+  // FORM PRINCIPAL
+  // =======================================================
+
   const [form, setForm] = useState({
-    unidade: "",
-    cliente: "",
-    solicitante: "",
     consultor: "",
     medida: "",
     marca: "",
     modelo: "",
     serie: "",
-    profundidade: "0",
+    profundidade: "",
     desenho: "",
     dot: "",
     placa: "",
+
+    /*
+     * Mantidos para compatibilidade
+     * com laudos antigos.
+     */
     avaria: "",
     causas: "",
+
     observacoes: "",
   });
 
-  /* =======================
-     ESTADOS GERAIS
-  ======================= */
+  // =======================================================
+  // ESTADOS GERAIS
+  // =======================================================
+
   const [fotos, setFotos] = useState([]);
+
   const [protocolo, setProtocolo] = useState("");
+
   const [qrCodeBase64, setQrCodeBase64] = useState("");
+
   const [gerandoPdf, setGerandoPdf] = useState(false);
 
-  /* =======================
-     DROPDOWNS
-  ======================= */
+  // =======================================================
+  // DROPDOWNS
+  // =======================================================
+
   const [openAvaria, setOpenAvaria] = useState(false);
-  const [valueUnidades, setValueUnidades] = useState(null);
+
   const [valueMedidas, setValueMedidas] = useState(null);
+
   const [valueMarcas, setValueMarcas] = useState(null);
+
+  // =======================================================
+  // VALIDAÇÕES
+  // =======================================================
+
   const [errors, setErrors] = useState({});
+
   const [erroSemanaAno, setErroSemanaAno] = useState(null);
 
-  /* =======================
-     AVARIAS (MULTI SELECT)
-  ======================= */
-  const [valueAvaria, setValueAvaria] = useState([]); // ARRAY
-  const [causasAvaria, setCausasAvaria] = useState("");
   const [erroPlaca, setErroPlaca] = useState(null);
 
-  /* =======================
-     PERMISSÃO CÂMERA
-  ======================= */
+  // =======================================================
+  // AVARIAS
+  // =======================================================
+
+  const [valueAvaria, setValueAvaria] = useState([]);
+
+  const [causasAvaria, setCausasAvaria] = useState("");
+
+  /*
+   * Estrutura:
+   *
+   * [
+   *   {
+   *     avaria: "...",
+   *     causa: "...",
+   *     aparencia: "..."
+   *   }
+   * ]
+   */
+  const [avariasDetalhadas, setAvariasDetalhadas] = useState([]);
+
+  // =======================================================
+  // PERMISSÃO DA CÂMERA
+  // =======================================================
+
   useEffect(() => {
-    (async () => {
-      const { status } = await ImagePicker.requestCameraPermissionsAsync();
-      if (status !== "granted") {
-        Alert.alert("Permissão necessária", "A câmera precisa ser autorizada.");
+    async function solicitarPermissaoCamera() {
+      try {
+        const { status } = await ImagePicker.requestCameraPermissionsAsync();
+
+        if (status !== "granted") {
+          Alert.alert(
+            "Permissão necessária",
+            "A câmera precisa ser autorizada para realizar a análise.",
+          );
+        }
+      } catch (error) {
+        console.error("Erro ao solicitar permissão da câmera:", error);
       }
-    })();
-  }, []);
-
-  /* =======================
-     DUPLICAR LAUDO
-  ======================= */
-  useEffect(() => {
-    if (duplicar !== "true" || !dados) return;
-
-    const laudo = JSON.parse(dados);
-
-    setForm({
-      unidade: laudo.unidade || "Maravilha (Matriz)",
-      cliente: laudo.cliente || "",
-      solicitante: laudo.solicitante || "Representante da empresa",
-      consultor: laudo.consultor || "",
-      medida: laudo.medida || "",
-      marca: laudo.marca || "",
-      modelo: laudo.modelo || "",
-      serie: laudo.serie || "",
-      desenho: laudo.desenho || "",
-      profundidade: laudo.profundidade || "",
-      dot: laudo.dot || "0000",
-      placa: laudo.placa || "",
-      avaria: laudo.avaria || "",
-      causas: laudo.causas || "",
-      observacoes: laudo.observacoes || "Nenhuma Observação",
-    });
-
-    if (laudo.avaria) {
-      const avariasArray = laudo.avaria.split(", ");
-      setValueAvaria(avariasArray);
     }
 
-    setValueUnidades(laudo.unidade || null);
-    setValueMedidas(laudo.medida || null);
-    setValueMarcas(laudo.marca || null);
+    solicitarPermissaoCamera();
+  }, []);
 
-    setFotos([]);
+  // =======================================================
+  // DUPLICAR LAUDO
+  // =======================================================
+
+  useEffect(() => {
+    if (duplicar !== "true" || !dados) {
+      return;
+    }
+
+    try {
+      const laudo = JSON.parse(dados);
+
+      // ---------------------------------------------------
+      // DADOS PRINCIPAIS
+      // ---------------------------------------------------
+
+      setForm({
+        consultor: laudo.consultor || "",
+
+        medida: laudo.medida || "",
+
+        marca: laudo.marca || "",
+
+        modelo: laudo.modelo || "",
+
+        serie: laudo.serie || "",
+
+        desenho: laudo.desenho || "",
+
+        profundidade: laudo.profundidade || "",
+
+        dot: laudo.dot || "",
+
+        placa: laudo.placa || "",
+
+        avaria: laudo.avaria || "",
+
+        causas: laudo.causas || "",
+
+        observacoes: laudo.observacoes || "",
+      });
+
+      // ---------------------------------------------------
+      // RECUPERA AVARIAS
+      // ---------------------------------------------------
+
+      if (
+        Array.isArray(laudo.avariasDetalhadas) &&
+        laudo.avariasDetalhadas.length > 0
+      ) {
+        /*
+         * Laudo novo.
+         *
+         * Recuperamos diretamente
+         * a estrutura detalhada.
+         */
+
+        const detalhes = laudo.avariasDetalhadas;
+
+        setAvariasDetalhadas(detalhes);
+
+        setValueAvaria(detalhes.map((item) => item.avaria).filter(Boolean));
+      } else if (laudo.avaria) {
+        /*
+         * Compatibilidade com laudos
+         * antigos.
+         */
+
+        const avariasArray = laudo.avaria
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+        setValueAvaria(avariasArray);
+      } else {
+        setValueAvaria([]);
+        setAvariasDetalhadas([]);
+      }
+
+      // ---------------------------------------------------
+      // SELECTS
+      // ---------------------------------------------------
+
+      setValueMedidas(laudo.medida || null);
+
+      setValueMarcas(laudo.marca || null);
+
+      // ---------------------------------------------------
+      // FOTOS
+      // ---------------------------------------------------
+
+      /*
+       * As fotos do laudo duplicado
+       * não são copiadas.
+       */
+      setFotos([]);
+
+      // ---------------------------------------------------
+      // LIMPA ERROS
+      // ---------------------------------------------------
+
+      setErrors({});
+      setErroSemanaAno(null);
+      setErroPlaca(null);
+    } catch (error) {
+      console.error("ERRO AO DUPLICAR LAUDO:", error);
+
+      Alert.alert("Erro", "Não foi possível carregar os dados do laudo.");
+    }
   }, [duplicar, dados]);
 
-  /* =======================
-     GERAR CAUSAS (CORE)
-  ======================= */
+  // =======================================================
+  // PROCESSAR AVARIAS
+  // =======================================================
+
   useEffect(() => {
-    if (!valueAvaria.length) {
+    /*
+     * Nenhuma avaria selecionada.
+     */
+    if (!valueAvaria || valueAvaria.length === 0) {
       setCausasAvaria("");
+
+      setAvariasDetalhadas([]);
+
       setForm((prev) => ({
         ...prev,
         avaria: "",
@@ -152,101 +311,302 @@ export default function FormLaudo() {
       return;
     }
 
-    const texto = valueAvaria
-      .map((av) => {
-        const causa = AVARIA_CAUSA[av];
-        return causa ? `${av}\n${causa}` : null;
-      })
-      .filter(Boolean)
-      .join("\n\n");
-    setCausasAvaria(texto);
-    console.log(texto);
+    /*
+     * Monta as informações completas.
+     */
+    const detalhes = valueAvaria
+      .map((avariaSelecionada) => {
+        const dadosAvaria = AVARIA_CAUSA[avariaSelecionada];
 
+        if (!dadosAvaria) {
+          return null;
+        }
+
+        /*
+         * Compatibilidade com
+         * estrutura antiga:
+         *
+         * "AVARIA": "CAUSA"
+         */
+        if (typeof dadosAvaria === "string") {
+          return {
+            avaria: avariaSelecionada,
+
+            causa: dadosAvaria,
+
+            aparencia: "",
+          };
+        }
+
+        /*
+         * Estrutura nova:
+         *
+         * {
+         *   causa: "...",
+         *   aparencia: "..."
+         * }
+         */
+        return {
+          avaria: avariaSelecionada,
+
+          causa: dadosAvaria.causa || "",
+
+          aparencia: dadosAvaria.aparencia || "",
+        };
+      })
+      .filter(Boolean);
+
+    setAvariasDetalhadas(detalhes);
+
+    /*
+     * Texto de compatibilidade.
+     */
+    const textoCausas = detalhes
+      .map((item) => {
+        return `${item.avaria}\n${item.causa}`;
+      })
+      .join("\n\n");
+
+    setCausasAvaria(textoCausas);
+
+    /*
+     * Atualiza o formulário.
+     */
     setForm((prev) => ({
       ...prev,
+
       avaria: valueAvaria.join(", "),
-      causas: texto,
+
+      causas: textoCausas,
     }));
+
+    console.log("AVARIAS SELECIONADAS:", valueAvaria);
+
+    console.log("AVARIAS DETALHADAS:", detalhes);
   }, [valueAvaria]);
 
-  /* =======================
-  GERAR PDF
-  ======================= */
+  // =======================================================
+  // QUANDO O QR CODE FOR GERADO
+  // =======================================================
+
   useEffect(() => {
-    if (!qrCodeBase64 || !protocolo) return;
-
-    async function gerar() {
-      try {
-        setGerandoPdf(true);
-
-        const pdf = await gerarPdf({
-          numeroLaudo: protocolo,
-          ...form,
-          fotos,
-          qrCode: qrCodeBase64,
-        });
-
-        await salvarLaudo(pdf);
-        router.replace("/listLaudos");
-      } catch (e) {
-        console.log("ERRO AO GERAR PDF:", e);
-      } finally {
-        setGerandoPdf(false);
-        setQrCodeBase64("");
-      }
+    if (!qrCodeBase64 || !protocolo || !gerandoPdf) {
+      return;
     }
 
-    gerar();
-  }, [qrCodeBase64, protocolo]);
+    finalizarGeracaoPdf(qrCodeBase64);
+  }, [qrCodeBase64, protocolo, gerandoPdf]);
 
-  /* =======================
-  DADOS DROPDOWN
-  ======================= */
-  const avariasItems = Object.keys(AVARIA_CAUSA).map((a) => ({
-    label: a,
-    value: a,
+  // =======================================================
+  // FINALIZAR GERAÇÃO DO PDF
+  // =======================================================
+
+  async function finalizarGeracaoPdf(qrCode) {
+    if (!qrCode || !protocolo || !gerandoPdf) {
+      return;
+    }
+
+    try {
+      console.log("================================");
+
+      console.log("INICIANDO GERAÇÃO DO LAUDO");
+
+      console.log("PROTOCOLO:", protocolo);
+
+      console.log("FOTOS:", fotos.length);
+
+      console.log("AVARIAS:", avariasDetalhadas.length);
+
+      console.log("================================");
+
+      // ---------------------------------------------------
+      // GERA PDF
+      // ---------------------------------------------------
+
+      const laudo = await gerarPdf({
+        numeroLaudo: protocolo,
+
+        ...form,
+
+        avariasDetalhadas,
+
+        fotos,
+
+        qrCode,
+      });
+
+      console.log("PDF GERADO:", laudo?.uri);
+
+      // ---------------------------------------------------
+      // VALIDA OBJETO RETORNADO
+      // ---------------------------------------------------
+
+      if (!laudo || typeof laudo !== "object") {
+        throw new Error("O serviço de geração não retornou um laudo válido.");
+      }
+
+      if (!laudo.uri) {
+        throw new Error("O caminho do PDF não foi retornado.");
+      }
+
+      // ---------------------------------------------------
+      // CONFIRMA ARQUIVO
+      // ---------------------------------------------------
+
+      const arquivo = await FileSystem.getInfoAsync(laudo.uri);
+
+      if (!arquivo.exists) {
+        throw new Error(
+          "O PDF foi gerado, mas o arquivo não foi encontrado no armazenamento.",
+        );
+      }
+
+      console.log("ARQUIVO CONFIRMADO:", laudo.uri);
+
+      // ---------------------------------------------------
+      // SALVA NO ASYNC STORAGE
+      // ---------------------------------------------------
+
+      await salvarLaudo(laudo);
+
+      console.log("LAUDO SALVO NO ASYNC STORAGE");
+
+      // ---------------------------------------------------
+      // CONFIRMA NOVAMENTE
+      // ---------------------------------------------------
+
+      const arquivoConfirmado = await FileSystem.getInfoAsync(laudo.uri);
+
+      if (!arquivoConfirmado.exists) {
+        throw new Error(
+          "O arquivo deixou de estar disponível após o salvamento.",
+        );
+      }
+
+      // ---------------------------------------------------
+      // SUCESSO
+      // ---------------------------------------------------
+
+      Alert.alert("Laudo gerado", "O laudo foi gerado e salvo com sucesso.", [
+        {
+          text: "OK",
+          onPress: () => {
+            router.replace("/listLaudos");
+          },
+        },
+      ]);
+    } catch (error) {
+      console.error("================================");
+
+      console.error("ERRO AO FINALIZAR LAUDO");
+
+      console.error(error);
+
+      console.error("================================");
+
+      Alert.alert(
+        "Erro ao gerar laudo",
+        error?.message || "Não foi possível gerar e salvar o laudo.",
+      );
+    } finally {
+      setGerandoPdf(false);
+
+      setProtocolo("");
+
+      setQrCodeBase64("");
+    }
+  }
+
+  // =======================================================
+  // ITENS DO MULTISELECT
+  // =======================================================
+
+  const avariasItems = Object.keys(AVARIA_CAUSA).map((avaria) => ({
+    label: avaria,
+    value: avaria,
   }));
+
+  // =======================================================
+  // VALIDAR FORMULÁRIO
+  // =======================================================
 
   function validarFormulario() {
     const novosErros = {};
 
-    novosErros.cliente = validarCampo("cliente", form.cliente);
     novosErros.medida = validarCampo("medida", form.medida);
+
     novosErros.consultor = validarCampo("consultor", form.consultor);
+
     novosErros.dot =
       validarCampo("dot", form.dot) || validarSemanaAno(form.dot);
+
     novosErros.avaria = validarCampo("avaria", form.avaria);
 
     setErrors(novosErros);
 
-    const temErro = Object.values(novosErros).some((e) => e);
+    const temErro = Object.values(novosErros).some((erro) => erro);
 
     if (temErro) {
       Alert.alert(
         "Campos obrigatórios",
         "Existem campos obrigatórios que precisam ser preenchidos corretamente antes de continuar.",
       );
+
       return false;
     }
 
     return true;
   }
 
+  // =======================================================
+  // ALTERAR CAMPO
+  // =======================================================
+
   function handleChange(name, value) {
-    setForm((prev) => ({ ...prev, [name]: value }));
-    setErrors((prev) => ({ ...prev, [name]: "" }));
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+
+    setErrors((prev) => ({
+      ...prev,
+      [name]: "",
+    }));
   }
 
+  // =======================================================
+  // CAPTURAR FOTO
+  // =======================================================
+
   function handleCapture(foto) {
-    setFotos((prev) => [
-      ...prev,
-      {
-        id: Date.now().toString(),
-        uri: foto.uri,
-        base64: foto.base64,
-      },
-    ]);
+    setFotos((prev) => {
+      /*
+       * Limite TOTAL de fotos.
+       */
+      if (prev.length >= 4) {
+        Alert.alert(
+          "Limite de fotos",
+          "O laudo pode conter no máximo 4 fotos.",
+        );
+
+        return prev;
+      }
+
+      return [
+        ...prev,
+
+        {
+          id: foto.id || Date.now().toString(),
+
+          uri: foto.uri,
+        },
+      ];
+    });
   }
+
+  // =======================================================
+  // ALTERAR DOT
+  // =======================================================
 
   function handleSemanaAnoChange(text) {
     const valor = text.replace(/\D/g, "").slice(0, 4);
@@ -256,6 +616,11 @@ export default function FormLaudo() {
       dot: valor,
     }));
 
+    setErrors((prev) => ({
+      ...prev,
+      dot: "",
+    }));
+
     if (valor.length === 4) {
       setErroSemanaAno(validarSemanaAno(valor));
     } else {
@@ -263,38 +628,125 @@ export default function FormLaudo() {
     }
   }
 
+  // =======================================================
+  // ALTERAR PLACA
+  // =======================================================
+
   function handlePlacaChange(valor) {
-    const texto = valor.toUpperCase().replace(/[^A-Z0-9]/g, "");
+    const texto = valor
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, "")
+      .slice(0, 7);
 
     setForm((prev) => ({
       ...prev,
       placa: texto,
     }));
 
+    setErrors((prev) => ({
+      ...prev,
+      placa: "",
+    }));
+
     if (texto.length === 0) {
       setErroPlaca(null);
+
       return;
     }
+
     setErroPlaca(validarPlaca(texto));
   }
 
+  // =======================================================
+  // INICIAR GERAÇÃO
+  // =======================================================
+
+  function iniciarGeracaoPdf() {
+    /*
+     * Evita duplo clique.
+     */
+    if (gerandoPdf) {
+      return;
+    }
+
+    /*
+     * Valida tudo primeiro.
+     */
+    if (!validarFormulario()) {
+      return;
+    }
+
+    try {
+      /*
+       * Limpa QR anterior.
+       */
+      setQrCodeBase64("");
+
+      /*
+       * Gera protocolo.
+       */
+      const novoProtocolo = gerarNumeroProtocolo();
+
+      console.log("NOVO PROTOCOLO:", novoProtocolo);
+
+      /*
+       * Ativa loading.
+       */
+      setGerandoPdf(true);
+
+      /*
+       * O QR Code será renderizado
+       * automaticamente.
+       */
+      setProtocolo(novoProtocolo);
+    } catch (error) {
+      console.error("Erro ao iniciar geração:", error);
+
+      setGerandoPdf(false);
+
+      Alert.alert("Erro", "Não foi possível iniciar a geração do laudo.");
+    }
+  }
+
+  // =======================================================
+  // RENDER
+  // =======================================================
+
   return (
     <Background overlayOpacity={0.9}>
+      {/* =================================================
+          LOADING
+      ================================================= */}
+
       <TireLoading visible={gerandoPdf} size={140} />
+
       <SafeAreaView style={styles.safeArea}>
+        {/* ===============================================
+            HEADER
+        =============================================== */}
+
         <Header />
+
         <KeyboardAwareScrollView
           style={styles.page}
-          contentContainerStyle={{ flexGrow: 1, paddingBottom: 24 }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            paddingBottom: 24,
+          }}
           enableOnAndroid
           keyboardShouldPersistTaps="handled"
           extraScrollHeight={220}
         >
-          <View style={{ flex: 1 }}>
-            {/* DADOS GERAIS */}
-            <Section title="Dados Gerais">
-  
+          <View
+            style={{
+              flex: 1,
+            }}
+          >
+            {/* =============================================
+                DADOS GERAIS
+            ============================================= */}
 
+            <Section title="Dados Gerais">
               <ModernInput
                 label="Nome de quem esta realizando o laudo"
                 value={form.consultor}
@@ -302,71 +754,67 @@ export default function FormLaudo() {
                 onBlur={() =>
                   handleChange("consultor", form.consultor.toUpperCase())
                 }
-                onChangeText={(v) => handleChange("consultor", v)}
+                onChangeText={(value) => handleChange("consultor", value)}
                 error={errors.consultor}
               />
-
-
             </Section>
 
-            {/* DADOS DO PNEU */}
-            <Section title="Dados do Pneu" style={styles.cards}>
+            {/* =============================================
+                DADOS DO PNEU
+            ============================================= */}
+
+            <Section title="Dados do Pneu">
+              {/* MEDIDA / MARCA */}
+
               <View style={styles.containerItemsPrimary}>
                 <ModernSelect
-                  label="Medida do pneu"
+                  placeholder="Selecione a medida"
                   value={valueMedidas}
                   sections={tireSections}
-                  onSelect={(v) => {
-                    setValueMedidas(v);
-                    handleChange("medida", v);
+                  onSelect={(value) => {
+                    setValueMedidas(value);
+
+                    handleChange("medida", value);
                   }}
                   error={errors.medida}
                 />
+
                 <ModernSelect
-                  label="Marca"
                   value={valueMarcas}
                   sections={marcasDePneus}
                   placeholder="Selecione a marca"
-                  onSelect={(v) => {
-                    setValueMarcas(v);
-                    handleChange("marca", v);
+                  onSelect={(value) => {
+                    setValueMarcas(value);
+
+                    handleChange("marca", value);
                   }}
                   error={errors.marca}
                 />
               </View>
 
+              {/* MODELO / SÉRIE */}
+
               <View style={styles.containerItems}>
                 <ModernInput
                   label="Modelo"
                   value={form.modelo}
-                  onChangeText={(v) => handleChange("modelo", v)}
+                  onChangeText={(value) => handleChange("modelo", value)}
                   onBlur={() =>
                     handleChange("modelo", form.modelo.toUpperCase())
                   }
                 />
+
                 <ModernInput
                   label="Série / Fogo"
                   value={form.serie}
                   onBlur={() => handleChange("serie", form.serie.toUpperCase())}
-                  onChangeText={(v) => handleChange("serie", v)}
-                />
-                <ModernInput
-                  label="Desenho"
-                  value={form.desenho}
-                  onBlur={() =>
-                    handleChange("desenho", form.desenho.toUpperCase())
-                  }
-                  onChangeText={(v) => handleChange("desenho", v)}
+                  onChangeText={(value) => handleChange("serie", value)}
                 />
               </View>
 
+              {/* DOT / DESENHO */}
+
               <View style={styles.containerItems}>
-                <ModernInput
-                  label="Profundidade"
-                  value={form.profundidade}
-                  keyboardType="numeric"
-                  onChangeText={(v) => handleChange("profundidade", v)}
-                />
                 <ModernInput
                   label="DOT"
                   value={form.dot}
@@ -375,6 +823,27 @@ export default function FormLaudo() {
                   maxLength={4}
                   error={erroSemanaAno || errors.dot}
                 />
+
+                <ModernInput
+                  label="Desenho"
+                  value={form.desenho}
+                  onBlur={() =>
+                    handleChange("desenho", form.desenho.toUpperCase())
+                  }
+                  onChangeText={(value) => handleChange("desenho", value)}
+                />
+              </View>
+
+              {/* PROFUNDIDADE / PLACA */}
+
+              <View style={styles.containerItems}>
+                <ModernInput
+                  label="Profundidade"
+                  value={form.profundidade}
+                  keyboardType="numeric"
+                  onChangeText={(value) => handleChange("profundidade", value)}
+                />
+
                 <ModernInput
                   label="Placa"
                   value={form.placa}
@@ -386,7 +855,10 @@ export default function FormLaudo() {
               </View>
             </Section>
 
-            {/* AVALIAÇÃO */}
+            {/* =============================================
+                AVALIAÇÃO
+            ============================================= */}
+
             <Section title="Avaliação">
               <StyledMultiSelect
                 open={openAvaria}
@@ -397,38 +869,96 @@ export default function FormLaudo() {
                 multiple={true}
                 error={errors.avaria}
               />
+
               {errors.avaria && (
                 <Text style={styles.errorText}>{errors.avaria}</Text>
               )}
+
+              {/* =========================================
+                  AVARIAS DETALHADAS
+              ========================================= */}
+
               <View style={styles.field}>
-                <Text style={styles.label}>Causas Prováveis</Text>
-                <View style={styles.readOnlyBox}>
-                  <Text style={styles.readOnlyText}>
-                    {causasAvaria || "Selecione uma ou mais avarias."}
-                  </Text>
-                </View>
+                <Text style={styles.label}>Avaliação das Avarias</Text>
+
+                {avariasDetalhadas.length === 0 ? (
+                  <View style={styles.readOnlyBox}>
+                    <Text style={styles.readOnlyText}>
+                      Selecione uma ou mais avarias.
+                    </Text>
+                  </View>
+                ) : (
+                  <View style={styles.avariasContainer}>
+                    {avariasDetalhadas.map((item, index) => (
+                      <View key={item.avaria} style={styles.avariaCard}>
+                        {/* NÚMERO */}
+
+                        <Text style={styles.avariaTitulo}>
+                          {String(index + 1).padStart(2, "0")} AVARIA
+                        </Text>
+
+                        {/* AVARIA */}
+
+                        <Text style={styles.avariaNome}>{item.avaria}</Text>
+
+                        {/* CAUSA */}
+
+                        <Text style={styles.avariaSubtitulo}>Causa:</Text>
+
+                        <Text style={styles.avariaDescricao}>
+                          {item.causa || "Causa não cadastrada."}
+                        </Text>
+
+                        {/* APARÊNCIA */}
+
+                        <Text style={styles.avariaSubtitulo}>Aparência:</Text>
+
+                        <Text style={styles.avariaDescricao}>
+                          {item.aparencia || "Aparência não cadastrada."}
+                        </Text>
+                      </View>
+                    ))}
+                  </View>
+                )}
               </View>
 
+              {/* =========================================
+                  OBSERVAÇÕES
+              ========================================= */}
+
               <ModernInput
-                label="Observações"
+                label="Observações: ex.. quantidade de vida"
                 value={form.observacoes}
-                onChangeText={(v) => handleChange("observacoes", v)}
+                placeholder=""
+                onChangeText={(value) => handleChange("observacoes", value)}
                 multiline
               />
             </Section>
 
-            {/* FOTOS */}
+            {/* =============================================
+                FOTOS
+            ============================================= */}
+
             <Section title="Fotos da Análise">
               <CameraCapture onCapture={handleCapture} />
 
               <View style={styles.imageGrid}>
                 {fotos.map((foto) => (
                   <View key={foto.id} style={styles.previewBox}>
-                    <Image source={{ uri: foto.uri }} style={styles.photo} />
+                    <Image
+                      source={{
+                        uri: foto.uri,
+                      }}
+                      style={styles.photo}
+                    />
+
                     <TouchableOpacity
                       style={styles.removeButton}
+                      disabled={gerandoPdf}
                       onPress={() =>
-                        setFotos((prev) => prev.filter((f) => f.id !== foto.id))
+                        setFotos((prev) =>
+                          prev.filter((fotoAtual) => fotoAtual.id !== foto.id),
+                        )
                       }
                     >
                       <Text style={styles.removeText}>✕</Text>
@@ -436,12 +966,39 @@ export default function FormLaudo() {
                   </View>
                 ))}
               </View>
+
+              {/* CONTADOR */}
+
+              <Text
+                style={{
+                  textAlign: "center",
+                  marginTop: 8,
+                  opacity: 0.7,
+                }}
+              >
+                {fotos.length}/4 fotos
+              </Text>
             </Section>
 
-            {/* GERAR PDF */}
+            {/* =============================================
+                GERAR PDF
+            ============================================= */}
+
             <View style={styles.footer}>
+              {/* =========================================
+                  QR CODE
+              ========================================= */}
+
               {protocolo && (
-                <View style={{ opacity: 0 }}>
+                <View
+                  style={{
+                    position: "absolute",
+                    width: 1,
+                    height: 1,
+                    opacity: 0,
+                    overflow: "hidden",
+                  }}
+                >
                   <QrCodeGenerator
                     value={`PROTOCOLO: ${protocolo}`}
                     onGenerated={setQrCodeBase64}
@@ -449,14 +1006,15 @@ export default function FormLaudo() {
                 </View>
               )}
 
+              {/* =========================================
+                  BOTÃO
+              ========================================= */}
+
               <TouchableOpacity
                 style={[styles.button, gerandoPdf && styles.disabled]}
                 disabled={gerandoPdf}
                 activeOpacity={0.7}
-                onPress={() => {
-                  if (!validarFormulario()) return;
-                  setProtocolo(gerarNumeroProtocolo());
-                }}
+                onPress={iniciarGeracaoPdf}
               >
                 {gerandoPdf ? (
                   <ActivityIndicator color={colors.white} />
@@ -465,7 +1023,6 @@ export default function FormLaudo() {
                 )}
               </TouchableOpacity>
             </View>
-            {/* </ScrollView> */}
           </View>
         </KeyboardAwareScrollView>
       </SafeAreaView>
@@ -473,14 +1030,17 @@ export default function FormLaudo() {
   );
 }
 
-/* =======================
-   COMPONENTE SECTION
-======================= */
+// =========================================================
+// SECTION
+// =========================================================
+
 function Section({ title, children }) {
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{title}</Text>
+
       <View style={styles.line} />
+
       {children}
     </View>
   );

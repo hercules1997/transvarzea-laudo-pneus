@@ -1,27 +1,68 @@
+function obterData(data = new Date()) {
+  return data instanceof Date ? data : new Date(data);
+}
+
+function formatarNumero(numero) {
+  return String(numero).padStart(2, "0");
+}
+
+/**
+ * Formata:
+ * 21/07/2026 - 15:42h
+ */
 export function formatarData(data) {
-  if (!data) return "";
 
-  const date = data instanceof Date ? data : new Date(data);
+  const date = obterData(data);
 
-  const dia = String(date.getDate()).padStart(2, "0");
-  const mes = String(date.getMonth() + 1).padStart(2, "0");
+  const dia = formatarNumero(date.getDate());
+  const mes = formatarNumero(date.getMonth() + 1);
   const ano = date.getFullYear();
 
-  const horas = String(date.getHours()).padStart(2, "0");
-  const minutos = String(date.getMinutes()).padStart(2, "0");
+  const horas = formatarNumero(date.getHours());
+  const minutos = formatarNumero(date.getMinutes());
 
   return `${dia}/${mes}/${ano} - ${horas}:${minutos}h`;
 }
 
+/**
+ * Retorna a data atual formatada
+ */
 export function criarDataFormatada() {
-  const agora = new Date();
+  return formatarData();
+}
 
-  const dia = String(agora.getDate()).padStart(2, "0");
-  const mes = String(agora.getMonth() + 1).padStart(2, "0");
-  const ano = agora.getFullYear();
+/**
+ * Formata para nome de arquivo:
+ * 21_07_2026
+ */
+export function formatarDataArquivo(data = new Date()) {
+  const date = obterData(data);
 
-  const horas = String(agora.getHours()).padStart(2, "0");
-  const minutos = String(agora.getMinutes()).padStart(2, "0");
+  const dia = formatarNumero(date.getDate());
+  const mes = formatarNumero(date.getMonth() + 1);
+  const ano = date.getFullYear();
 
-  return `${dia}/${mes}/${ano} - ${horas}:${minutos}h`;
+  return `${dia}_${mes}_${ano}`;
+}
+
+/**
+ * Nome simples do ZIP
+ * laudos_21_07_2026.zip
+ */
+export function gerarNomeZip(data = new Date()) {
+  return `laudos_${formatarDataArquivo(data)}.zip`;
+}
+
+/**
+ * Nome completo do ZIP
+ * laudos_21_07_2026_15_42_08.zip
+ */
+export function gerarNomeZipCompleto(data = new Date()) {
+  const date = obterData(data);
+
+  const horas = formatarNumero(date.getHours());
+  const minutos = formatarNumero(date.getMinutes());
+  const segundos = formatarNumero(date.getSeconds());
+
+  return `laudos_${formatarDataArquivo(date)}_${horas}_${minutos}_${segundos}.zip`;
 }

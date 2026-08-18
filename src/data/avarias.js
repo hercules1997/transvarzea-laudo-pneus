@@ -1,178 +1,343 @@
 export const AVARIA_CAUSA = {
-  "01 - DESCOLAMENTO/SEPARAÇÃO DAS CINTAS":
-    "Baixa pressão e excesso de carga que gera superaquecimento nas extremidades das cintas.",
+  "01 - DESCOLAMENTO/SEPARAÇÃO DAS CINTAS": {
+    causa:
+      "Baixa pressão e excesso de carga que gera superaquecimento nas extremidades das cintas.",
+    aparencia: "Extremidades das cinturas do pneu soltas e/ou separadas.",
+  },
+  
+  "02 - DESGASTE IRREGULAR ACENTUADO NO OMBRO": {
+    causa:
+      "Terminal de direção danificado, problemas mecânicos e desalinhamento do eixo (convergência/divergência).",
+    aparencia:
+      "Ombro do pneu apresentando excesso de desgaste, resultando em extremidade de cintura exposta",
+  },
 
-  "02 - DESGASTE IRREGULAR ACENTUADO NO OMBRO":
-    "Terminal de direção danificado, problemas mecânicos e desalinhamento do eixo (convergência/divergência).",
+  "03 - ARRANCAMENTO/DESCOLAMENTO DA BANDA DE RODAGEM": {
+    causa:
+      "Rodagem em solos pedregosos, agravada por excesso de pressão e velocidade incompatível com as condições da estrada.",
+    aparencia: "Arrancamento parcial e/ou total da banda de rodagem.",
+  },
 
-  "03 - ARRANCAMENTO/DESCOLAMENTO DA BANDA DE RODAGEM":
-    "Rodagem em solos pedregosos, agravada por excesso de pressão e velocidade incompatível com as condições da estrada.",
+  "04 - EXCESSO DE PICOTAMENTO NA BANDA DE RODAGEM": {
+    causa:
+      "Rodagem em pisos agressivos, agravada por excesso de pressão e velocidade incompatível com a via.",
+    aparencia:
+      "Numerosos cortes na banda de rodagem, podendo alcançar as cinturas do pneu. ",
+  },
 
-  "04 - EXCESSO DE PICOTAMENTO NA BANDA DE RODAGEM":
-    "Rodagem em pisos agressivos, agravada por excesso de pressão e velocidade incompatível com a via.",
+  "05 - LACERAÇÕES CIRCUNFERENCIAIS NA BANDA DE RODAGEM": {
+    causa:
+      "Patinagem do veículo, escolha inadequada do pneu ou desenho e condução inadequada.",
+    aparencia:
+      "Excesso de cortes no sentido circunferencial na banda de rodagem. ",
+  },
 
-  "05 - LACERAÇÕES CIRCUNFERENCIAIS NA BANDA DE RODAGEM":
-    "Patinagem do veículo, escolha inadequada do pneu ou desenho e condução inadequada.",
+  "06 - ROÇAMENTO NA BANDA DE RODAGEM": {
+    causa:
+      "Avaria acidental e/ou contato com partes do veículo durante a rodagem.",
+    aparencia: "Avaria circunferencial.",
+  },
 
-  "06 - ROÇAMENTO NA BANDA DE RODAGEM":
-    "Avaria acidental e/ou contato com partes do veículo durante a rodagem.",
+  "07 - ARRANCAMENTO DA RAIA/RIBE NA BANDA DE RODAGEM": {
+    causa:
+      "Impacto ou contato com objeto cortante na base do desenho (fundo do sulco).",
+    aparencia:
+      "Soltura/laceração no fundo do sulco com arrancamento parcial ou total da raia/ribe.",
+  },
 
-  "07 - ARRANCAMENTO DA RAIA/RIBE NA BANDA DE RODAGEM":
-    "Impacto ou contato com objeto cortante na base do desenho (fundo do sulco).",
+  "08 - DESGASTE DIAGONAL": {
+    causa:
+      "Rodados duplos mal geminados, pressões desiguais, desalinhamento, problemas mecânicos, desbalanceamento e folgas nos rolamentos.",
+    aparencia:
+      "Desgastes localizados e acentuados em toda a circunferência em sentido diagonal. ",
+  },
 
-  "08 - DESGASTE DIAGONAL":
-    "Rodados duplos mal geminados, pressões desiguais, desalinhamento, problemas mecânicos, desbalanceamento e folgas nos rolamentos.",
+  "09 - DESGASTE IRREGULAR ASSIMÉTRICO": {
+    causa:
+      "Diferença de pressão entre duplos, duplos mal geminados e problemas mecânicos.",
+    aparencia: "Áreas da banda de rodagem desgastadas em pontos alternados.",
+  },
 
-  "09 - DESGASTE IRREGULAR ASSIMÉTRICO":
-    "Diferença de pressão entre duplos, duplos mal geminados e problemas mecânicos.",
+  "10 - RACHADURA NO SULCO DO DESENHO EM PNEUS DIAGONAIS": {
+    causa:
+      "Pressão inadequada, excesso de carga, carcaças fadigadas e duplos mal geminados.",
+    aparencia: "Rachadura no sulco da banda de rodagem.",
+  },
 
-  "10 - RACHADURA NO SULCO DO DESENHO EM PNEUS DIAGONAIS":
-    "Pressão inadequada, excesso de carga, carcaças fadigadas e duplos mal geminados.",
+  "11 - PICOTAMENTO NA BANDA DE RODAGEM": {
+    causa:
+      "Estradas não pavimentadas, falha na escolha do desenho ou excesso de pressão.",
+    aparencia: "Numerosos cortes na banda de rodagem.",
+  },
 
-  "11 - PICOTAMENTO NA BANDA DE RODAGEM":
-    "Estradas não pavimentadas, falha na escolha do desenho ou excesso de pressão.",
+  "12 - DANO LOCALIZADO": {
+    causa: "Freada brusca ou virada do eixo em S no momento da frenagem.",
+    aparencia:
+      "Desgaste localizado na banda de rodagem/lados da banda de rodagem",
+  },
 
-  "12 - DANO LOCALIZADO":
-    "Freada brusca ou virada do eixo em S no momento da frenagem.",
+  "13 - DESGASTE CENTRALIZADO": {
+    causa: "Pressão excessiva em relação à carga transportada.",
+    aparencia: "Desgaste acentuado na região central da banda de rodagem.",
+  },
 
-  "13 - DESGASTE CENTRALIZADO":
-    "Pressão excessiva em relação à carga transportada.",
+  "14 - ARRANCAMENTO DE BLOCOS": {
+    causa:
+      "Excesso de torque, pneu ou desenho inadequado para a operação e condução agressiva.",
+    aparencia:
+      "Rachaduras na base do desenho, rupturas parciais ou completas do bloco em desenhos trativos.",
+  },
 
-  "14 - ARRANCAMENTO DE BLOCOS":
-    "Excesso de torque, pneu ou desenho inadequado para a operação e condução agressiva.",
+  "15 - AVARIA NA BANDA DE RODAGEM": {
+    causa: "Contato com objeto cortante durante o uso.",
+    aparencia: "Área da banda de rodagem danificada.",
+  },
 
-  "15 - AVARIA NA BANDA DE RODAGEM":
-    "Contato com objeto cortante durante o uso.",
+  "16 - DESGASTE IRREGULAR NOS BLOCOS": {
+    causa:
+      "Torque excessivo, diferença de pressão e uso incorreto do sistema de freios.",
+    aparencia:
+      "Blocos desgastados irregularmente em toda a circunferência (tipo dente de serra). ",
+  },
 
-  "16 - DESGASTE IRREGULAR NOS BLOCOS":
-    "Torque excessivo, diferença de pressão e uso incorreto do sistema de freios.",
+  "17 - DESGASTE CÔNICO NA BANDA DE RODAGEM": {
+    causa: "Cambagem e KPI incorretos, sobrecarga ou eixo empenado.",
+    aparencia:
+      "O pneu apresenta maior desgaste em um dos lados da banda de rodagem. ",
+  },
 
-  "17 - DESGASTE CÔNICO NA BANDA DE RODAGEM":
-    "Cambagem e KPI incorretos, sobrecarga ou eixo empenado.",
+  "18 - SOLTURA PARCIAL DA BANDA DE RODAGEM": {
+    causa: "Penetração de objeto na carcaça, gerando infiltração na estrutura.",
+    aparencia:
+      "Desprendimento de parte da banda de rodagem com perfuração aparente. ",
+  },
 
-  "18 - SOLTURA PARCIAL DA BANDA DE RODAGEM":
-    "Penetração de objeto na carcaça, gerando infiltração na estrutura.",
+  "19 - DESGASTE IRREGULAR EM DEGRAUS": {
+    causa:
+      "Escolha incorreta do pneu, diferenças de pressão entre duplos e folgas nos rolamentos.",
+    aparencia:
+      "Desgaste acentuado em algumas raias do desenho da banda de rodagem. ",
+  },
 
-  "19 - DESGASTE IRREGULAR EM DEGRAUS":
-    "Escolha incorreta do pneu, diferenças de pressão entre duplos e folgas nos rolamentos.",
+  "20 - SEPARAÇÃO EM ESTÁGIO INICIAL DA BANDA DE RODAGEM": {
+    causa: "Utilização de banda de rodagem mais larga que a carcaça original.",
+    aparencia: "Banda mais larga que a carcaça. ",
+  },
 
-  "20 - SEPARAÇÃO EM ESTÁGIO INICIAL DA BANDA DE RODAGEM":
-    "Utilização de banda de rodagem mais larga que a carcaça original.",
+  "21 - DESCOLAMENTO DA BANDA DE RODAGEM": {
+    causa: "Provável desvio no processo de reforma do pneu.",
+    aparencia:
+      "Desprendimento entre a banda de rodagem e a estrutura do pneu. ",
+  },
 
-  "21 - DESCOLAMENTO DA BANDA DE RODAGEM":
-    "Provável desvio no processo de reforma do pneu.",
+  "22 - DESGASTE NOS OMBROS DA BANDA DE RODAGEM": {
+    causa: "Rodagem com baixa pressão ou excesso de carga.",
+    aparencia:
+      "Ombros apresentam desgaste mais acentuado em relação ao centro da banda de rodagem. ",
+  },
 
-  "22 - DESGASTE NOS OMBROS DA BANDA DE RODAGEM":
-    "Rodagem com baixa pressão ou excesso de carga.",
+  "23 - CAPTURA DE PEDRAS NA BANDA DE RODAGEM": {
+    causa:
+      "Rodagem em estradas não pavimentadas e escolha incorreta do desenho do pneu.",
+    aparencia: "Banda de rodagem com retenção de pedras nos sulcos. ",
+  },
 
-  "23 - CAPTURA DE PEDRAS NA BANDA DE RODAGEM":
-    "Rodagem em estradas não pavimentadas e escolha incorreta do desenho do pneu.",
+  "30 - SOLTURA DE ENCHIMENTO": {
+    causa:
+      "Falha no processo de reforma, presença de umidade ou estrutura oxidada.",
+    aparencia:
+      "Soltura ou desgaste na região de enchimento realizado durante o processo de reforma ou reparação.",
+  },
 
-  "30 - SOLTURA DE ENCHIMENTO":
-    "Falha no processo de reforma, presença de umidade ou estrutura oxidada.",
+  "31 - PENETRAÇÃO DE OBJETO": {
+    causa: "Objeto perfurante sobre a pista (prego, parafuso, etc.). ",
+    aparencia: "Perfuração passante com objeto na região da banda de rodagem.",
+  },
+  "32 - QUEBRA CIRCUNFERENCIAL NA ZONA DE FLEXÃO": {
+    causa:
+      "Fadiga do pneu, baixa pressão, ausência de pressão com veículo parado e sobrecarga.",
+    aparencia:
+      "Ruptura circunferencial na lateral do pneu em formato de “zíper”.",
+  },
 
-  "31 - PENETRAÇÃO DE OBJETO":
-    "Objeto perfurante na pista, como pregos ou parafusos.",
+  "33 - RUPTURA CIRCUNFERENCIAL NO FLANCO": {
+    causa: "Rodagem com pneu furado, baixa pressão ou excesso de carga.",
+    aparencia: "Avaria e/ou deformação na lateral do pneu. ",
+  },
 
-  "32 - QUEBRA CIRCUNFERENCIAL NA ZONA DE FLEXÃO":
-    "Fadiga do pneu, baixa pressão, ausência de pressão com veículo parado e sobrecarga.",
+  "34 - DANO INTERNO NO LINER": {
+    causa: "Rodagem com baixa pressão ou excesso de carga.",
+    aparencia: "Estrutura do pneu com liner danificado. ",
+  },
 
-  "33 - RUPTURA CIRCUNFERENCIAL NO FLANCO":
-    "Rodagem com pneu furado, baixa pressão ou excesso de carga.",
+  "35 - RUPTURA RADIAL DO PNEU": {
+    causa:
+      "Forte impacto com obstáculo ou buraco na pista, atingindo a estrutura do pneu, agravado por excesso de pressão, carga e/ou velocidade. ",
+    aparencia: "Pneu com ruptura radial.",
+  },
 
-  "34 - DANO INTERNO NO LINER":
-    "Rodagem com baixa pressão ou excesso de carga.",
+  "36 - DESCOLAMENTO ENTRE LINER E CARCAÇA": {
+    causa:
+      "Perda de aderência do material de revestimento interno do pneu, devido ao aquecimento excessivo. Também pode ser causado por infiltração entre a estrutura do pneu.",
+    aparencia: "Bolha ou separação entre o liner e a estrutura do pneu. ",
+  },
 
-  "35 - RUPTURA RADIAL DO PNEU":
-    "Impacto severo com obstáculo ou buraco, agravado por excesso de pressão, carga ou velocidade.",
+  "37 - SEPARAÇÃO DOS CABOS DA CARCAÇA": {
+    causa:
+      "Impacto contra objeto ou buraco, potencializado por excesso de pressão.",
+    aparencia: "Fios da carcaça espaçados ou aparentes",
+  },
 
-  "36 - DESCOLAMENTO ENTRE LINER E CARCAÇA":
-    "Aquecimento excessivo ou infiltração interna na estrutura do pneu.",
+  "38 - DANO POR INFILTRAÇÃO": {
+    causa: "Rodagem com perfuração não reparada por longo período.",
+    aparencia:
+      "Descolamento da borracha da estrutura na região do flanco em carcaças radiais. ",
+  },
 
-  "37 - SEPARAÇÃO DOS CABOS DA CARCAÇA":
-    "Impacto contra objeto ou buraco, potencializado por excesso de pressão.",
+  "39 - REPARO INADEQUADO 1": {
+    causa: "Reparo emergencial inadequado.",
+    aparencia: "Dano com reparo temporário. ",
+  },
 
-  "38 - DANO POR INFILTRAÇÃO":
-    "Rodagem com perfuração não reparada por longo período.",
+  "40 - REPARO INADEQUADO 2": {
+    causa:
+      "Pedaço de câmara de ar ou reparo de câmaras de ar aplicado na área danificada do pneu. ",
+    aparencia:
+      "Pneu com reparo destinado a câmara de ar ou com pedaço de borracha (reparo artesanal) .",
+  },
 
-  "39 - REPARO INADEQUADO 1": "Reparo emergencial inadequado.",
+  "41 - REPARAÇÃO INADEQUADA": {
+    causa:
+      "Falha na interpretação, escolha e aplicação incorreta dos materiais de reparação.",
+    aparencia: "Trinca ou ruptura parcial ou total do reparo (manchão). ",
+  },
 
-  "40 - REPARO INADEQUADO 2":
-    "Uso de reparo destinado à câmara de ar ou reparo artesanal.",
+  "50 - DESCOLAMENTO ENTRE FLANCO E CARCAÇA": {
+    causa:
+      "Ar ocluso na estrutura da carcaça, calor excessivo ou rodagem com baixa pressão, não apresentando perfuração.",
+    aparencia:
+      " Desprendimento da borracha no flanco e carcaça em pneus radias.",
+  },
 
-  "41 - REPARAÇÃO INADEQUADA":
-    "Falha na interpretação, escolha ou aplicação incorreta do reparo.",
+  "51 - DESCOLAMENTO ENTRE CARCAÇA E FLANCO COM PERFURAÇÃO": {
+    causa:
+      "Infiltração interna devido a impacto, sobrecarga ou rodagem com baixa pressão, agravada por calor excessivo.",
+    aparencia: " Perfuração na carcaça e descolamento no flanco. ",
+  },
 
-  "50 - DESCOLAMENTO ENTRE FLANCO E CARCAÇA":
-    "Ar ocluso na estrutura, calor excessivo ou rodagem com baixa pressão.",
+  "52 - DESCOLAMENTO/SEPARAÇÃO NA REGIÃO DO OMBRO": {
+    causa:
+      "Manobras forçadas, desenho incorreto para eixo de arraste, impacto e objeto cortante.",
+    aparencia:
+      "Desprendimento da banda de rodagem da estrutura na região do ombro. ",
+  },
 
-  "51 - DESCOLAMENTO ENTRE CARCAÇA E FLANCO COM PERFURAÇÃO":
-    "Infiltração interna devido a impacto, sobrecarga ou baixa pressão.",
+  "53 - ROÇAMENTO LATERAL DO PNEU": {
+    causa:
+      "Contato com partes do veículo tais como molas quebradas, abraçadeiras “U” e/ou peças soltas da suspensão. ",
+    aparencia:
+      "Roçamento acidental na região do flanco em toda a circunferência do pneu. ",
+  },
 
-  "52 - DESCOLAMENTO/SEPARAÇÃO NA REGIÃO DO OMBRO":
-    "Manobras forçadas, desenho incorreto para eixo de arraste ou impacto.",
+  "54 - DESCOLAMENTO DO OMBRO EM PNEU DIAGONAL": {
+    causa:
+      "Rodagem com baixa pressão, fadiga da estrutura do pneu, manobras com arraste lateral, impacto com obstáculos no trecho, tais como cabeceiras de pontes, tachões, buracos e meios-fios. ",
+    aparencia: "Separação na região do ombro e/ou banda de rodagem. ",
+  },
 
-  "53 - ROÇAMENTO LATERAL DO PNEU":
-    "Contato com partes do veículo, como molas quebradas ou peças soltas.",
+  "55 - ONDULAÇÃO NO FLANCO DO PNEU RADIAL": {
+    causa: "Separação ou ruptura dos cabos da estrutura causada por impacto.",
+    aparencia: "Deformação (veia) no flanco do pneu. ",
+  },
 
-  "54 - DESCOLAMENTO DO OMBRO EM PNEU DIAGONAL":
-    "Baixa pressão, fadiga estrutural, arraste lateral e impacto com obstáculos.",
+  "56 - AVARIA ACIDENTAL NO FLANCO 1": {
+    causa: "Objeto estranho entre pneus duplos.",
+    aparencia: "Estrutura do flanco cortada ou danificada. ",
+  },
 
-  "55 - ONDULAÇÃO NO FLANCO DO PNEU RADIAL":
-    "Separação ou ruptura dos cabos da estrutura causada por impacto.",
+  "57 - ABERTURA RADIAL NO FLANCO": {
+    causa: "Impacto severo, baixa pressão ou sobrecarga.",
+    aparencia: "Rachadura no sentido raio/radial na lateral do pneu",
+  },
 
-  "56 - AVARIA ACIDENTAL NO FLANCO 1": "Objeto estranho entre pneus duplos.",
+  "58 - AVARIA ACIDENTAL NO FLANCO 2": {
+    causa: "Choque ou roçamento acidental na lateral do pneu.",
+    aparencia: "Lateral danificada ou cortada. ",
+  },
 
-  "57 - ABERTURA RADIAL NO FLANCO":
-    "Impacto severo, baixa pressão ou sobrecarga.",
+  "59 - RACHADURAS/TRINCAS NA LATERAL DO PNEU": {
+    causa:
+      "Pneus fora de serviço expostos por longo período às condições climáticas (sol, chuva, neve, umidade), agravadas por altas concentrações de ozônio. ",
+    aparencia:
+      "Numerosa quantidade de pequenas rachaduras/trincas na lateral do pneu.",
+  },
 
-  "58 - AVARIA ACIDENTAL NO FLANCO 2":
-    "Choque ou roçamento acidental na lateral do pneu.",
+  "60 - RACHADURA NO CONTRAFORTE": {
+    causa:
+      "Raio incorreto de manobra ou contato com objeto durante a operação.",
+    aparencia: "Abertura parcial entre o flanco e região do ombro",
+  },
 
-  "59 - RACHADURAS/TRINCAS NA LATERAL DO PNEU":
-    "Exposição prolongada a condições climáticas e altas concentrações de ozônio.",
+  "70 - RACHADURA CIRCUNFERENCIAL NO TALÃO": {
+    causa:
+      "Superaquecimento, flexão exagerada, excesso de carga, baixa pressão ou roda inadequada.",
+    aparencia:
+      "Abertura na região do talão atingindo a extremidade da carcaça. ",
+  },
 
-  "60 - RACHADURA NO CONTRAFORTE":
-    "Raio incorreto de manobra ou contato com objeto durante a operação.",
+  "71 - TALÃO DEGRADADO": {
+    causa: "Superaquecimento, sobrecarga ou baixa pressão.",
+    aparencia: "Talão danificado e/ou deformado. ",
+  },
 
-  "70 - RACHADURA CIRCUNFERENCIAL NO TALÃO":
-    "Superaquecimento, flexão exagerada, excesso de carga, baixa pressão ou roda inadequada.",
+  "72 - TALÃO QUEIMADO": {
+    causa: "Falha ou uso inadequado do sistema de freios.",
+    aparencia: "Superfície do talão queimada por superaquecimento. ",
+  },
 
-  "71 - TALÃO DEGRADADO": "Superaquecimento, sobrecarga ou baixa pressão.",
+  "73 - TALÃO DANIFICADO": {
+    causa:
+      "Falta de lubrificação na montagem ou uso de equipamento inadequado.",
+    aparencia: "Quebras, trincas e arrancamento na área do talão",
+  },
 
-  "72 - TALÃO QUEIMADO": "Falha ou uso inadequado do sistema de freios.",
+  "75 - ESCORREGAMENTO DO TALÃO SOBRE O ARO": {
+    causa: "Falha no processo de montagem ou baixa pressão.",
+    aparencia: "Talão apresentando avaria circunferencial em sua base",
+  },
 
-  "73 - TALÃO DANIFICADO":
-    "Falta de lubrificação na montagem ou uso de equipamento inadequado.",
+  "79 - DANO NO ÍNCAVO DO TALÃO": {
+    causa:
+      "Rodagem com baixa pressão ou excesso de carga, montagem inadequada e roda com flange danificada.",
+    aparencia: "Talão apresentando quebra ou deformação no seu íncavo.",
+  },
 
-  "75 - ESCORREGAMENTO DO TALÃO SOBRE O ARO":
-    "Falha no processo de montagem ou baixa pressão.",
+  "90 - CONTAMINAÇÃO NO PNEU": {
+    causa:
+      "Estocagem em local inadequado, problema mecânico, rede de ar contaminada com água e óleo.",
+    aparencia: "Pneu com óleo, graxa e água. ",
+  },
 
-  "79 - DANO NO ÍNCAVO DO TALÃO":
-    "Rodagem com baixa pressão ou excesso de carga, montagem inadequada e roda com flange danificada.",
+  "91 - MONTAGEM INCORRETA": {
+    causa:
+      "Falta de padronização e controle na montagem, na composição do conjunto ideal e gestão dos pneus. ",
+    aparencia:
+      "Pneus em rodado duplo montados com construção, marca e desenho diferentes.",
+  },
 
-  "90 - CONTAMINAÇÃO NO PNEU":
-    "Estocagem inadequada, problema mecânico ou rede de ar contaminada.",
+  "92 - ARMAZENAGEM INCORRETA": {
+    causa: "Empilhamento ou estocagem inadequada dos pneus.",
+    aparencia:
+      "Pneus empilhados de forma irregular, amassados e/ou deformados.",
+  },
 
-  "91 - MONTAGEM INCORRETA":
-    "Mistura de pneus com construções, marcas ou desenhos diferentes no mesmo conjunto.",
+  "94 - LIMITE DE UTILIZAÇÃO ATINGIDO": {
+    causa: " Atingiu limite de desgaste definido pela legislação. ",
+    aparencia: "Desgaste da banda de rodagem atingindo o TWI. ",
+  },
 
-  "92 - ARMAZENAGEM INCORRETA":
-    "Empilhamento ou estocagem inadequada dos pneus.",
-
-  "94 - LIMITE DE UTILIZAÇÃO ATINGIDO":
-    "Desgaste da banda de rodagem atingindo o TWI.",
-
-  "96 - FILETE DE CENTRAGEM NÃO CONCÊNTRICO":
-    "Montagem incorreta, má centralização ou roda danificada.",
-
-
-  "100 - DESLOCAMENTO NO CONSERTO":
-    "Dano no conserto.",
-
-  "101 - DESLOCAMENTO NO FLANCO":
-    "Quebra de aço na zona de flexão - veia",
-
-  "102 - ESTOURO LATERAL":
-    "Impacto severo na lateral/flanco",
+  "96 - FILETE DE CENTRAGEM NÃO CONCÊNTRICO": {
+    causa: "Montagem incorreta, má centralização ou roda danificada.",
+    aparencia: "Pneu apresentando descentralização em relação ao aro/roda. ",
+  },
 };

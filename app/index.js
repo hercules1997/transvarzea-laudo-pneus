@@ -38,21 +38,15 @@ export default function Home() {
               style={styles.card}
               onPress={() => router.push("/formLaudo")}
             >
-                  <MaterialCommunityIcons
-                    name="camera-plus"
-                    size={50}
-                    color={colors.primary}
-                  />
-              
-                  <Text style={styles.text}>Laudo com foto</Text>
-                  <Text style={styles.textSecond}>
-                    Cadastrar laudo com foto
-                  </Text>
-            
-             
+              <MaterialCommunityIcons
+                name="camera-plus"
+                size={50}
+                color={colors.primary}
+              />
+
+              <Text style={styles.text}>Laudo com foto</Text>
+              <Text style={styles.textSecond}>Cadastrar laudo com foto</Text>
             </TouchableOpacity>
-
-
 
             <TouchableOpacity
               style={styles.card}
@@ -65,15 +59,18 @@ export default function Home() {
               />
               <Text style={styles.text}>Lista de Laudos</Text>
             </TouchableOpacity>
-
           </View>
         </View>
-        <Text style={styles.author}>
-          Development by:
-          <TouchableOpacity onPress={() => abrirURL()}>
-            <Text style={{ color: "#1976d2" }}> Hércules C. Andrade</Text>
-          </TouchableOpacity>
-        </Text>
+
+        <View style={styles.containerAuthor}>
+          <Text style={styles.author}>
+            Desenvolvido por:
+            <TouchableOpacity onPress={() => abrirURL()}>
+              <Text style={{ color: "#1976d2" }}> Hércules C. Andrade</Text>
+            </TouchableOpacity>
+          </Text>
+          <Text style={styles.version}>Versão 0.0.2</Text>
+        </View>
       </Background>
     </Background>
   );
@@ -102,31 +99,10 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     flexWrap: "wrap",
-    width: "90%", // 🔴 MUITO IMPORTANTE
+    width: "90%", //
     justifyContent: "space-between",
   },
 
-  boxCard: {
-    width: "100%",
-    backgroundColor: "rgba(188, 255, 3, 0.85)",
-    flexDirection: "row",
-  },
-  cardItensLeft: {
-    width: "80%",
-    justifyContent: "space-around",
-    alignItems: "flex-start",
-    paddingLeft: 20,
-    paddingTop: 10,
-    backgroundColor: "rgba(251, 218, 1, 0.85)",
-  },
-  // cardItensRight: {
-  //   width: "20%",
-  //   bottom: 2,
-  //   justifyContent: "center",
-  //   alignItems: "center",
-  //   textAlign: "center",
-  //   backgroundColor: "rgb(253, 16, 146)",
-  // },
   card: {
     width: "45%",
     height: 140,
@@ -142,26 +118,26 @@ const styles = StyleSheet.create({
 
   author: {
     width: "100%",
-
-    color: colors.text.black,
+    color: colors.text.white,
     justifyContent: "center",
     alignItems: "center",
     textAlign: "center",
-    paddingBottom: 80,
+    paddingBottom: 15,
   },
-  cardDev: {
-    width: "48%",
-    height: 120,
-    // borderRadius: 12,
+
+  containerAuthor: {
+    flexDirection: "column",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 16,
-    // backgroundColor: "#574802ff",
-    backgroundColor: "rgba(20,20,20,0.85)",
-    borderRadius: 28,
-    borderWidth: 1,
-    borderColor: "rgba(255,208,0,0.25)",
+    textAlign: "center",
   },
+
+  version: {
+    flexDirection: "row",
+    paddingBottom: 40,
+    color: colors.white,
+  },
+
   icon: { fontSize: 36 },
 
   text: {

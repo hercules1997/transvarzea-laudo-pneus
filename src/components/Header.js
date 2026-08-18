@@ -34,7 +34,7 @@ export default function Header({ title, subtitle, showBackButton = true }) {
   };
 
   return (
-    <View style={styles.header}>
+    <View >
       <ImageBackground style={styles.background}>
         <View style={styles.head}>
           {showBackButton ? (
@@ -59,7 +59,6 @@ export default function Header({ title, subtitle, showBackButton = true }) {
         </View>
 
         <Text style={styles.title}>{title}</Text>
-        <Text style={styles.subtitle}>{subtitle}</Text>
       </ImageBackground>
     </View>
   );

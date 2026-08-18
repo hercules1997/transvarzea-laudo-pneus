@@ -44,12 +44,13 @@ export const styles = StyleSheet.create({
     right: 16,
     bottom: Platform.OS === "android" ? 80 : 50,
     height: 60,
-    backgroundColor: "#f9cc00ff",
+    backgroundColor: colors.secondary,
     borderRadius: 16,
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
     elevation: 8,
+    color: colors.white,
   },
   card: {
     flexDirection: "row",
@@ -76,13 +77,13 @@ export const styles = StyleSheet.create({
     height: 26,
     borderRadius: 13,
     borderWidth: 2,
-    borderColor: "#f9cc00ff",
+    borderColor: "rgb(3, 20, 207)",
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
   },
   selectCircleAtivo: {
-    backgroundColor: "#f9cc00ff",
+    backgroundColor: "rgb(91, 248, 39)",
   },
   title: {
     fontSize: 16,
@@ -111,7 +112,7 @@ export const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: "#f9cc00ff",
+    backgroundColor: colors.secondary,
     alignItems: "center",
     justifyContent: "center",
   },
@@ -119,6 +120,6 @@ export const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#f9cc00ff",
+    color: colors.secondary,
   },
 });

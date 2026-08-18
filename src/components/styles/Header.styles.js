@@ -2,9 +2,7 @@ import { StyleSheet } from "react-native";
 import { colors,  typography } from "../../theme";
 
 export const styles = StyleSheet.create({
-  header: {
-    height: 130,
-  },
+ 
   background: {
     backgroundColor: colors.primary,
   },
@@ -24,9 +22,13 @@ export const styles = StyleSheet.create({
     height: 80,
   },
   title: {
-    fontSize: typography.sizes.md,
+    fontSize: typography.sizes.lg,
     fontWeight: "bold",
     color: colors.text.black,
+    padding: 6,
+    borderTopWidth: 1,
+    marginTop: 10,
+    textAlign: "center"
   },
   subtitle: {
     fontSize: typography.sizes.xs,

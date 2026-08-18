@@ -1,5 +1,4 @@
 
-import * as FileSystem from "expo-file-system/legacy";
 import * as ImagePicker from "expo-image-picker";
 import {
   Alert,
@@ -12,63 +11,101 @@ import {
 
 export default function CameraCapture({ onCapture }) {
   async function processarImagem(uri) {
-    const base64 = await FileSystem.readAsStringAsync(uri, {
-      encoding: FileSystem.EncodingType.Base64,
-    });
-
     onCapture({
-      id: Date.now().toString() + Math.random(),
+      id: Date.now().toString() + Math.random().toString(36).substring(2),
+
       uri,
-      base64: `data:image/jpeg;base64,${base64}`,
     });
   }
 
   async function abrirCamera() {
-    Keyboard.dismiss();
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    try {
+      Keyboard.dismiss();
 
-    if (!permission.granted) {
-      Alert.alert("Permissão necessária", "A câmera precisa ser autorizada.");
-      return;
+      const permission = await ImagePicker.requestCameraPermissionsAsync();
+
+      if (!permission.granted) {
+        Alert.alert("Permissão necessária", "A câmera precisa ser autorizada.");
+
+        return;
+      }
+
+      const result = await ImagePicker.launchCameraAsync({
+        quality: 0.7,
+        allowsEditing: false,
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+      });
+
+      if (result.canceled) {
+        return;
+      }
+
+      const asset = result.assets?.[0];
+
+      if (!asset?.uri) {
+        throw new Error("Não foi possível obter a imagem capturada.");
+      }
+
+      await processarImagem(asset.uri);
+    } catch (error) {
+      console.error("Erro ao abrir câmera:", error);
+
+      Alert.alert("Erro", "Não foi possível capturar a foto.");
     }
-
-    const result = await ImagePicker.launchCameraAsync({
-      quality: 0.8,
-      allowsEditing: false,
-    });
-
-    if (result.canceled) return;
-
-    await processarImagem(result.assets[0].uri);
   }
 
   async function abrirGaleria() {
-    Keyboard.dismiss();
-    const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
+    try {
+      Keyboard.dismiss();
 
-    if (!permission.granted) {
-      Alert.alert(
-        "Permissão necessária",
-        "O acesso à galeria precisa ser autorizado."
-      );
-      return;
+      const permission =
+        await ImagePicker.requestMediaLibraryPermissionsAsync();
+
+      if (!permission.granted) {
+        Alert.alert(
+          "Permissão necessária",
+          "O acesso à galeria precisa ser autorizado.",
+        );
+
+        return;
+      }
+
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.Images,
+
+        quality: 0.7,
+
+        allowsMultipleSelection: true,
+
+        selectionLimit: 4,
+      });
+
+      if (result.canceled) {
+        return;
+      }
+
+      const assets = result.assets || [];
+
+      if (assets.length === 0) {
+        return;
+      }
+
+      if (assets.length > 4) {
+        Alert.alert("Limite de fotos", "Selecione no máximo 4 fotos por vez.");
+
+        return;
+      }
+
+      for (const asset of assets) {
+        if (asset?.uri) {
+          await processarImagem(asset.uri);
+        }
+      }
+    } catch (error) {
+      console.error("Erro ao abrir galeria:", error);
+
+      Alert.alert("Erro", "Não foi possível selecionar as fotos.");
     }
-
-    const result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      quality: 0.8,
-      allowsMultipleSelection: true,
-      selectionLimit: 0,
-    });
-
-    if (result.canceled) return;
-
-    if (result.assets.length > 4) {
-      Alert.alert("Limite de fotos", "Selecione no máximo 4 fotos por vez.");
-      return;
-    }
-
-    await Promise.all(result.assets.map((asset) => processarImagem(asset.uri)));
   }
 
   return (
@@ -86,6 +123,7 @@ export default function CameraCapture({ onCapture }) {
     </View>
   );
 }
+
 const styles = StyleSheet.create({
   container: {
     gap: 10,
@@ -94,14 +132,17 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+
   button: {
     backgroundColor: "#333",
     padding: 12,
     borderRadius: 8,
   },
+
   secondaryButton: {
     backgroundColor: "#333",
   },
+
   buttonText: {
     color: "#fff",
     textAlign: "center",

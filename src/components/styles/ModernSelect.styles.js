@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
 
   select: {
     height: 48,
+    minWidth: "160",
     borderWidth: 1,
     borderColor: colors.border,
     borderRadius: 10,

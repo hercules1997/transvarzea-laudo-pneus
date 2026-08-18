@@ -4,13 +4,14 @@ import { colors } from "../../src/theme";
 export const styles = StyleSheet.create({
   page: {
     paddingTop: 20,
-    color: colors.text.black,
-    backgroundColor: colors.secondary,
+    backgroundColor: colors.white,
     padding: 20,
   },
+
   safeArea: {
     flex: 1,
   },
+
   background: {
     flex: 1,
     width: "100%",
@@ -21,18 +22,18 @@ export const styles = StyleSheet.create({
   containerItems: {
     flex: 1,
     flexDirection: "row",
+    justifyContent: "space-between",
   },
 
   containerItemsPrimary: {
-justifyContent: "space-around",
-
     flexDirection: "row",
+    justifyContent: "space-between",
   },
 
   footer: {
-    display: "hidden",
     marginBottom: 140,
   },
+
   content: {
     alignItems: "center",
   },
@@ -41,6 +42,7 @@ justifyContent: "space-around",
     borderColor: colors.error,
     borderWidth: 1,
   },
+
   errorText: {
     color: colors.error,
     fontSize: 11,
@@ -50,27 +52,17 @@ justifyContent: "space-around",
   logo: {
     width: 100,
     height: 100,
-    alignContent: "center",
     resizeMode: "contain",
-    shadowColor: colors.white,
   },
-  title: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: colors.white,
-  },
-  subtitle: {
-    fontSize: 14,
-    color: colors.white,
-    marginBottom: "3%",
-  },
+
   texto: {
     fontSize: 10,
   },
+
   line: {
     marginVertical: 15,
-    color: colors.white,
   },
+
   section: {
     marginBottom: 10,
     padding: 10,
@@ -78,17 +70,18 @@ justifyContent: "space-around",
     backgroundColor: "#e2e2e2ff",
     borderRadius: 20,
   },
+
   sectionTitle: {
     fontSize: 16,
     fontWeight: "bold",
     textAlign: "center",
   },
+
   buttonText: {
-    color: colors.secondary,
+    color: colors.white,
     fontWeight: "bold",
-    alignItems: "center",
-    borderColor: "#e4f803ff",
   },
+
   imageGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
@@ -96,6 +89,7 @@ justifyContent: "space-around",
     justifyContent: "center",
     marginTop: 10,
   },
+
   photo: {
     width: 140,
     height: 140,
@@ -103,11 +97,12 @@ justifyContent: "space-around",
   },
 
   button: {
-    backgroundColor: "#f9cc00ff",
+    backgroundColor: colors.secondary,
     paddingVertical: 14,
     borderRadius: 8,
     alignItems: "center",
   },
+
   disabled: {
     backgroundColor: "#94a3b8",
   },
@@ -123,6 +118,7 @@ justifyContent: "space-around",
     alignItems: "center",
     justifyContent: "center",
   },
+
   removeText: {
     color: colors.white,
     fontSize: 14,
@@ -133,20 +129,23 @@ justifyContent: "space-around",
     marginBottom: 16,
     borderColor: "#D1D5DB",
   },
+
   dropdownContainer: {
-    borderColor: "#D1D5DB",
     flex: 1,
     flexDirection: "column",
   },
+
   field: {
     marginTop: 12,
     marginBottom: 12,
   },
+
   label: {
     fontSize: 14,
     fontWeight: "600",
     marginBottom: 6,
   },
+
   readOnlyBox: {
     borderWidth: 1,
     borderColor: "#D1D5DB",
@@ -155,40 +154,64 @@ justifyContent: "space-around",
     backgroundColor: "#F9FAFB",
     minHeight: 100,
   },
+
   readOnlyText: {
     fontSize: 14,
     color: "#374151",
     lineHeight: 20,
   },
-  cards: {
-    backgroundColor: "#fdd300ff",
-  },
+
   header: {
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
     paddingBottom: 0,
   },
+
   head: {
     flexDirection: "row",
     alignItems: "center",
-    width: "100%",
     justifyContent: "space-between",
+    width: "100%",
   },
 
-  backButton: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: "#f9cc00ff",
-    alignItems: "center",
-    justifyContent: "center",
-    marginLeft: 12,
+  avariasContainer: {
+    width: "100%",
+    marginTop: 8,
   },
 
-  headerTitle: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#f9cc00ff",
+  avariaCard: {
+    width: "100%",
+    backgroundColor: "#F8F9FA",
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 12,
+    borderWidth: 1,
+    borderColor: "#E1E5E9",
+  },
+
+  avariaTitulo: {
+    fontSize: 14,
+    fontWeight: "700",
+    marginBottom: 4,
+  },
+
+  avariaNome: {
+    fontSize: 15,
+    fontWeight: "600",
+    lineHeight: 21,
+    marginBottom: 14,
+  },
+
+  avariaSubtitulo: {
+    fontSize: 13,
+    fontWeight: "700",
+    marginTop: 8,
+    marginBottom: 4,
+  },
+
+  avariaDescricao: {
+    fontSize: 13,
+    lineHeight: 20,
   },
 });

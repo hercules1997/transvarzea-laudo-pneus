@@ -1,9 +1,10 @@
 // src/theme/colors.js
 export const colors = {
   primary: "#d3d3d3",
-  secondary: "#fff",
+  secondary: "#2e0978",
 
   white: "#fff",
+  black: "#000",
 
   text: {
     white: "#fff",
